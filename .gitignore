@@ -1,0 +1,5 @@
+.arduino/
+.venv/
+.uv-cache/
+build/
+__pycache__/
