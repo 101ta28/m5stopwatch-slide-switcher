@@ -3,10 +3,18 @@
 #include <lgfx/v1/LGFX_Sprite.hpp>
 #include <fstream>
 #include <iostream>
+#include <set>
 
 using namespace test;
 namespace {
 lgfx::LGFX_Sprite canvas;
+void checkTextShades(const std::string& text,int x,int y,int width,int height) {
+  std::set<uint16_t> shades;
+  const auto* raw = static_cast<const uint16_t*>(canvas.getBuffer());
+  for (int dy=0;dy<height;++dy) for (int dx=0;dx<width;++dx)
+    shades.insert(raw[(y+dy)*466+x+dx]);
+  if (shades.size() < 8) throw std::runtime_error("missing antialiasing: "+text);
+}
 void save(const char* name,const Rig& r,Millis now) {
   const auto scene = makeScene(r.app,now,82);
   std::vector<bool> used(466*466);
@@ -15,6 +23,11 @@ void save(const char* name,const Rig& r,Millis now) {
     Scene isolated;
     isolated.rows.push_back(row);
     drawScene(canvas,isolated);
+    if (row.text == "現在時刻" || row.text == "15:20" || row.text == "+00:21" ||
+        row.text == "01:24" || row.text == "10 分" || row.text == "設定" || row.text == "計時") {
+      // Sample inside the button, so its outline cannot contribute any shades.
+      checkTextShades(row.text,row.x-45,row.y-row.h/2+4,90,row.h-8);
+    }
     const uint16_t* raw = static_cast<const uint16_t*>(canvas.getBuffer());
     int count = 0;
     for (int y=0;y<466;++y) for (int x=0;x<466;++x) {
@@ -40,6 +53,9 @@ void save(const char* name,const Rig& r,Millis now) {
 int main() {
   canvas.setColorDepth(16);
   if (!canvas.createSprite(466,466)) return 1;
+  canvas.fillScreen(0);
+  drawMemoryError(canvas);
+  checkTextShades("画面メモリ不足",143,213,180,40);
   Rig r;
   r.step(0);
   save("unpaired",r,0);

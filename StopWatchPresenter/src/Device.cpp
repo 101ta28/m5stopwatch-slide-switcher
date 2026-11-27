@@ -267,9 +267,7 @@ void deviceSetup() {
   canvas.setColorDepth(16);
   if (!canvas.createSprite(466,466)) {
     Serial.println("[boot] canvas allocation failed; HID disabled");
-    M5.Display.setFont(&fonts::lgfxJapanGothic_24);
-    M5.Display.setTextDatum(middle_center);
-    M5.Display.drawString("画面メモリ不足",233,233);
+    drawMemoryError(M5.Display);
     return;
   }
   if (!M5.Rtc.isEnabled() && M5.Rtc.begin(&M5.In_I2C,M5.getBoard()) && cfg.disable_rtc_irq)

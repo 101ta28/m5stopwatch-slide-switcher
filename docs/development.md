@@ -62,6 +62,12 @@ Windows のホストテストは PATH 上の MinGW-w64 `g++` を使います。�
 
 製品の `makeScene` と `drawScene` を使って通常時・計時中・超過・設定などを描画し、画素の重なりと円周からのはみ出しを検査します。一覧画像は `build/ui-preview.png` です。プレビュー上の時刻・電池・接続状態はテストデータです。
 
+文字は Noto Sans JP の8ビットの濃淡を各行の背景色と合成し、RGB565 で表示します。通常のビルドは同梱の字形を使います。画面に新しい文字を追加したときは、次のコマンドで字形を再生成してからプレビューを確認してください。[元のフォント（Sans 2.004）](https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/Variable/TTF/Subset/NotoSansJP-VF.ttf)
+
+```sh
+uv run scripts/make-ui-fonts.py /path/to/NotoSansJP-VF.ttf
+```
+
 ## 診断する
 
 ```sh

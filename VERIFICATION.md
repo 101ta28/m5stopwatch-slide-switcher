@@ -13,11 +13,11 @@
 | 製品スケッチ | PASS | 初回は `uv run scripts/board.py build --clean`、v1.3 の割り当て変更後は `uv run scripts/board.py build` で C152 向けにビルド |
 | Flash 画像 | PASS | `uv run scripts/verify-firmware.py`。結合画像 16,777,216 バイト。パーティション表、OTA データ、アプリ、84 KiB の NVS の位置・内容を確認。コンパイルオプションは OPI PSRAM |
 | 不一致の拒否 | PASS | `uv run tests/firmware_check.py`。複製したファイルのパーティション表 MD5、OTA、アプリ、空の NVS を個別に改変し、4ケースとも検証が非ゼロ終了 |
-| 画面プレビュー | PASS | WSL Ubuntu の `python3 scripts/preview.py`。本体と同じ RGB565 描画コード・フォントで16画面を描画。個々の文字・ボタンの画素で重なりと円周の見切れを検査し、一覧画像を目視確認 |
+| 画面プレビュー | PASS | `python3 scripts/preview.py` で16画面を描画し、文字・ボタンの重なりと円周での見切れを検査。日本語、時刻、タイマー、明暗両方のボタン、画面メモリ不足の表示で文字領域に8色以上あることを確認。時計画面を変更前と原寸で比較 |
 | USB への書き込み・モニター | NOT AVAILABLE | CLI の引数を確認。接続できる C152 がなく、書き込み・読戻し・シリアルログの取得は未実施 |
 | macOS ビルド・Linux ネイティブのボードビルド | NOT RUN | 今回のボード用バイナリは Windows で生成。ホストテストとプレビューの Linux 環境は WSL |
 
-バイナリは `build/firmware/` にあります。v1.3 のビルドで CLI が報告したスケッチサイズは **1,577,615 / 3,145,728 バイト**、静的 RAM は **33,992 / 327,680 バイト**です。アプリ画像は **1,577,760 バイト**、SHA-256 は `eb92cfa244a63de14855c51dd69d5570a02ff785a41e04bfb606e18ead5c9a78` です。実行時の空き RAM・PSRAM は実機で記録します。
+バイナリは `build/firmware/` にあります。アンチエイリアス適用後のビルドで CLI が報告したスケッチサイズは **1,407,939 / 3,145,728 バイト**、静的 RAM は **34,520 / 327,680 バイト**です。アプリ画像は **1,408,080 バイト**、SHA-256 は `a55a154a396047df8cbb74dab7fc396882ca7d2526ad2e0c54224b9fcef18615` です。実行時の空き RAM・PSRAM は実機で記録します。
 
 ## ホストテスト
 
